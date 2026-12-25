@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Winter Speaking Games — Second Conditional</title>
+<style>
+  :root{
+    --ice:#dff3ff;
+    --ice2:#b9e4ff;
+    --deep:#123a5c;
+    --coral:#ff6b6b;
+    --gold:#ffd166;
+    --green:#2ec4b6;
+    --red:#e63946;
+    --white:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:"Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+    background:
+      radial-gradient(circle at 50% -10%, rgba(255,255,255,.25), transparent 45%),
+      linear-gradient(180deg,#0f2b46 0%, #1b4a72 40%, #2a6b9a 70%, #b9e4ff 100%);
+    color:var(--deep);
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+
+  /* Гилянда */
+  .garland{
+    position:fixed;top:0;left:0;right:0;height:60px;z-index:4;pointer-events:none;
+    display:flex;justify-content:space-around;align-items:flex-start;padding:0 8px;
+  }
+  .garland .wire{
+    position:absolute;top:16px;left:0;right:0;height:2px;
+    background:linear-gradient(90deg,transparent,#ffe08a,transparent);opacity:.7;
+  }
+  .bulb{
+    width:16px;height:26px;border-radius:50% 50% 45% 45%;margin-top:6px;position:relative;
+    background:radial-gradient(circle at 30% 30%, #fff, currentColor 60%);
+    box-shadow:0 0 12px currentColor, 0 0 24px currentColor;
+    animation:blink 1.6s infinite ease-in-out;
+  }
+  .bulb:nth-child(2){animation-delay:.2s;color:#ff6b6b}
+  .bulb:nth-child(3){animation-delay:.4s;color:#ffd166}
+  .bulb:nth-child(4){animation-delay:.6s;color:#7fd8ff}
+  .bulb:nth-child(5){animation-delay:.8s;color:#b8ff8a}
+  .bulb:nth-child(6){animation-delay:1s;color:#ff9ff3}
+  .bulb:nth-child(7){animation-delay:1.2s;color:#ffd166}
+  .bulb:nth-child(8){animation-delay:1.4s;color:#ff6b6b}
+  .bulb:nth-child(9){animation-delay:.3s;color:#7fd8ff}
+  .bulb:nth-child(10){animation-delay:.7s;color:#b8ff8a}
+  .bulb:nth-child(11){animation-delay:1.1s;color:#ff9ff3}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+
+  /* Снег */
+  .snow{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+  .snow span{position:absolute;top:-10px;color:#fff;opacity:.85;animation:fall linear infinite}
+  @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+
+  .app{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:86px 18px 24px;min-height:100vh;display:flex;flex-direction:column}
+  .screen{display:none;flex:1;flex-direction:column;align-items:center;justify-content:center;text-align:center;animation:fadeIn .4s ease}
+  .screen.active{display:flex}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  h1{font-size:clamp(32px,6vw,64px);color:#fff;text-shadow:0 4px 0 #0b2238,0 0 24px rgba(255,255,255,.35);letter-spacing:1px}
+  .sub{color:#eaf7ff;font-size:clamp(16px,2.2vw,22px);margin-top:10px;opacity:.95}
+
+  .btn{
+    font-family:inherit;font-size:clamp(18px,2.2vw,24px);font-weight:700;
+    padding:16px 34px;border-radius:999px;border:none;cursor:pointer;
+    background:linear-gradient(180deg,#ffd166,#ffb703);color:#3a2400;
+    box-shadow:0 6px 0 #c98a00, 0 12px 24px rgba(0,0,0,.25);
+    transition:transform .12s, box-shadow .12s;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:translateY(4px);box-shadow:0 2px 0 #c98a00}
+  .btn.blue{background:linear-gradient(180deg,#7fd8ff,#3aa7e0);color:#062338;box-shadow:0 6px 0 #1f6f9e,0 12px 24px rgba(0,0,0,.25)}
+  .btn.small{font-size:16px;padding:10px 18px;box-shadow:0 4px 0 #c98a00}
+
+  .icon-btn{
+    font-size:20px;border:none;background:rgba(255,255,255,.85);border-radius:999px;
+    width:46px;height:46px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.15);
+  }
+  .icon-btn:active{transform:translateY(2px)}
+
+  /* Плавающая шапка */
+  .floating-title{
+    position:fixed;top:74px;left:50%;transform:translateX(-50%);
+    z-index:5;pointer-events:none;
+    background:rgba(255,255,255,.22);
+    border:1.5px solid rgba(255,255,255,.55);
+    backdrop-filter:blur(10px) saturate(140%);
+    -webkit-backdrop-filter:blur(10px) saturate(140%);
+    color:#fff;font-weight:800;letter-spacing:.5px;
+    padding:10px 22px;border-radius:999px;
+    font-size:clamp(15px,1.8vw,20px);
+    box-shadow:0 8px 24px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.6);
+    text-shadow:0 2px 0 rgba(0,0,0,.25);
+    display:none;
+    animation:floaty 4s ease-in-out infinite;
+  }
+  .floating-title.show{display:block}
+  .floating-title .flake{display:inline-block;animation:spin 8s linear infinite}
+  @keyframes floaty{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-5px)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* Плавающая кнопка Back */
+  .floating-back{
+    position:fixed;left:20px;bottom:22px;z-index:6;
+    width:60px;height:60px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);
+    background:rgba(255,255,255,.18);
+    backdrop-filter:blur(10px) saturate(140%);
+    -webkit-backdrop-filter:blur(10px) saturate(140%);
+    color:#fff;font-size:26px;cursor:pointer;
+    display:none;align-items:center;justify-content:center;
+    box-shadow:0 8px 24px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.7);
+    transition:transform .15s, background .2s;
+  }
+  .floating-back.show{display:flex}
+  .floating-back:hover{transform:scale(1.08);background:rgba(255,255,255,.3)}
+  .floating-back:active{transform:scale(.95)}
+
+  .menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;width:100%;max-width:980px;margin:18px auto}
+  @media(max-width:720px){.menu-grid{grid-template-columns:repeat(2,1fr)}}
+  .scene-card{
+    position:relative;border-radius:50%;overflow:hidden;cursor:pointer;
+    aspect-ratio:1/1;border:6px solid #fff;box-shadow:0 8px 0 rgba(0,0,0,.18),0 16px 30px rgba(0,0,0,.25);
+    background:#b9e4ff;transition:transform .15s;
+  }
+  .scene-card:hover{transform:scale(1.04) rotate(-1deg)}
+  .scene-card img{width:100%;height:100%;object-fit:cover;display:block}
+  .scene-card .num{
+    position:absolute;left:10px;top:10px;background:var(--coral);color:#fff;
+    width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:18px;
+    box-shadow:0 3px 0 rgba(0,0,0,.2);
+  }
+
+  .scenario-wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:center;width:100%;max-width:1080px;margin-bottom:8px}
+  @media(max-width:820px){.scenario-wrap{grid-template-columns:1fr}}
+  .scene-img{
+    width:100%;max-width:460px;aspect-ratio:1/1;border-radius:50%;overflow:hidden;
+    border:8px solid #fff;box-shadow:0 10px 0 rgba(0,0,0,.18),0 20px 40px rgba(0,0,0,.3);
+    margin:0 auto;background:#b9e4ff;
+  }
+  .scene-img img{width:100%;height:100%;object-fit:cover;display:block}
+  .situation{
+    background:rgba(255,255,255,.93);border-radius:22px;padding:18px 22px;text-align:left;
+    box-shadow:0 6px 0 rgba(0,0,0,.15);
+  }
+  .situation h2{font-size:clamp(20px,2.4vw,28px);color:var(--deep);line-height:1.25}
+  .situation p{margin-top:8px;font-size:clamp(15px,1.8vw,18px);color:#2b4a63}
+
+  /* Таймер */
+  .timer-wrap{display:flex;align-items:center;justify-content:center;gap:16px;margin:10px 0}
+  .timer-ring{position:relative;width:130px;height:130px;cursor:pointer}
+  .timer-ring svg{transform:rotate(-90deg);width:130px;height:130px;display:block}
+  .timer-ring .track{stroke:rgba(255,255,255,.3);stroke-width:10;fill:none}
+  .timer-ring .bar{stroke:url(#grad);stroke-width:10;fill:none;stroke-linecap:round;transition:stroke-dashoffset .3s linear}
+  .timer-num{
+    position:absolute;inset:0;display:grid;place-items:center;font-size:36px;font-weight:800;color:#fff;
+    text-shadow:0 2px 0 #0b2238,0 0 16px rgba(255,255,255,.5);
+  }
+  .timer-num.warn{animation:pulse .6s infinite;color:#ffd166}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+  .timer-ring::after{
+    content:"❄";position:absolute;left:50%;top:-18px;transform:translateX(-50%);
+    font-size:22px;color:#fff;text-shadow:0 0 10px #7fd8ff;animation:spin 6s linear infinite;
+  }
+  .timer-ring.ringing{animation:ringPulse .5s infinite}
+  @keyframes ringPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+  .timer-hint{font-size:12px;color:#fff;opacity:.8;margin-top:4px}
+
+  .wb{
+    width:100%;max-width:1080px;background:rgba(255,255,255,.92);border-radius:24px;padding:16px 20px;
+    box-shadow:0 8px 0 rgba(0,0,0,.15);text-align:left;margin-top:6px;
+  }
+  .wb-title{font-weight:800;color:var(--deep);font-size:clamp(16px,2vw,20px);display:flex;align-items:center;gap:10px}
+  .wb-title .badge{background:var(--gold);color:#3a2400;border-radius:999px;padding:4px 12px;font-size:14px}
+  .wb-formula{
+    margin-top:8px;background:linear-gradient(90deg,#e8f7ff,#fff7df);
+    border:2px dashed #7fc4e8;border-radius:14px;padding:10px 14px;
+    font-size:clamp(16px,2vw,22px);font-weight:700;color:#0f3b5c;
+  }
+  .wb-formula .hl{color:var(--coral)}
+  .wb-example{margin-top:6px;font-size:15px;color:#3d5b73;font-style:italic}
+  .wb-section{margin-top:12px;font-size:13px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#5a7a92}
+  .verb-pool{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .verb{background:#eaf7ff;border:2px solid #b9e4ff;border-radius:999px;padding:6px 12px;font-size:15px;color:#0f3b5c;font-weight:600}
+  .phrase-pool{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .phrase{background:#fff2f2;border:2px solid #ffd0d0;border-radius:999px;padding:6px 12px;font-size:15px;color:#7a2b2b;font-weight:600}
+  .fun-pool{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .fun{background:#fff8e1;border:2px solid #ffe08a;border-radius:999px;padding:6px 12px;font-size:15px;color:#6b4a00;font-weight:600}
+
+  .nav-row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:12px 0 4px}
+
+  .final h1{font-size:clamp(30px,5vw,56px)}
+  .final .tree{font-size:64px;margin:8px 0;animation:sway 2s ease-in-out infinite}
+  @keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+
+  .toast{
+    position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);
+    background:#0f3b5c;color:#fff;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;
+    transition:.25s;z-index:50;font-weight:700;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<div class="garland" aria-hidden="true">
+  <div class="wire"></div>
+  <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+  <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+  <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+  <div class="bulb"></div>
+</div>
+
+<div class="snow" id="snow"></div>
+
+<div class="floating-title" id="floating-title"><span class="flake">❄</span> Winter Scenarios</div>
+
+<button class="floating-back" id="floating-back" title="Back">⬅️</button>
+
+<div class="app">
+  <section class="screen active" id="screen-start">
+    <div style="font-size:54px;margin-bottom:4px">🎄</div>
+    <h1>❄️ Winter Speaking Games ❄️</h1>
+    <p class="sub">Second Conditional • 60-second speaking • Have fun!</p>
+    <div style="margin-top:28px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center">
+      <button class="btn" id="btn-start">Start the game!</button>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-menu">
+    <div style="width:100%;display:flex;justify-content:flex-end;margin-bottom:6px">
+      <button class="icon-btn" id="btn-mute" title="Sound">🔊</button>
+    </div>
+    <div class="menu-grid" id="menu-grid"></div>
+  </section>
+
+  <section class="screen" id="screen-scenario">
+    <div class="timer-wrap">
+      <div class="timer-ring" id="timer-ring" title="Click to start timer">
+        <svg viewBox="0 0 120 120">
+          <defs>
+            <linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#7fd8ff"/>
+              <stop offset="100%" stop-color="#ffd166"/>
+            </linearGradient>
+          </defs>
+          <circle class="track" cx="60" cy="60" r="52"/>
+          <circle class="bar" id="timer-bar" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="0"/>
+        </svg>
+        <div class="timer-num" id="timer-num">60</div>
+      </div>
+      <div style="text-align:left;color:#fff;text-shadow:0 2px 0 #0b2238">
+        <div style="font-size:14px;opacity:.9">Speak for</div>
+        <div style="font-size:22px;font-weight:800">60 seconds</div>
+        <div class="timer-hint">click the ring to start ⏱</div>
+      </div>
+      <button class="icon-btn" id="btn-mute2" title="Sound">🔊</button>
+    </div>
+
+    <div class="scenario-wrap">
+      <div class="scene-img"><img id="scene-img" src="" alt="scenario"></div>
+      <div class="situation">
+        <h2 id="situation-title">Situation</h2>
+        <p id="situation-text"></p>
+      </div>
+    </div>
+
+    <div class="wb">
+      <div class="wb-title">World Bank <span class="badge">Use it to speak!</span></div>
+      <div class="wb-formula" id="wb-formula"></div>
+      <div class="wb-example" id="wb-example"></div>
+
+      <div class="wb-section">Verbs you can use</div>
+      <div class="verb-pool" id="verb-pool"></div>
+
+      <div class="wb-section">Funny ideas</div>
+      <div class="fun-pool" id="fun-pool"></div>
+
+      <div class="wb-section">Useful phrases</div>
+      <div class="phrase-pool" id="phrase-pool"></div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn blue small" id="btn-timer-start">▶ Start timer</button>
+      <button class="btn small" id="btn-next">Next ➡️</button>
+    </div>
+  </section>
+
+  <section class="screen final" id="screen-final">
+    <div class="tree">🎄</div>
+    <h1>Thanks for playing! 🎉</h1>
+    <p class="sub">Great speaking! See you next winter.</p>
+    <div style="margin-top:26px">
+      <button class="btn" id="btn-again">Play again</button>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- Data ---------- */
+const SCENES = [
+  {
+    id:1, img:"sc1",
+    title:"Frozen laundry",
+    text:"You leave your laundry outside to dry, but it’s frozen! What would you do?",
+    formula:'<span class="hl">If my clothes were</span> frozen, <span class="hl">I would</span> + infinitive',
+    example:"Example: If my clothes were frozen, I would bring them inside.",
+    funny:[
+      "If my clothes were frozen, I would wear them like armour!",
+      "I would sell them as ice sculptures!",
+      "I would ask my mum to iron them — with a hairdryer!"
+    ]
+  },
+  {
+    id:2, img:"sc2",
+    title:"A penguin outside",
+    text:"You look outside your bedroom window and see a penguin! What would you do?",
+    formula:'<span class="hl">If I saw</span> a penguin, <span class="hl">I would</span> + infinitive',
+    example:"Example: If I saw a penguin, I would take a photo.",
+    funny:[
+      "If I saw a penguin, I would invite it for breakfast!",
+      "I would teach it to dance!",
+      "I would ask it how it got here!"
+    ]
+  },
+  {
+    id:3, img:"sc3",
+    title:"The stolen scarf",
+    text:"Someone has stolen your snowman’s scarf! What would you do?",
+    formula:'<span class="hl">If someone stole</span> the scarf, <span class="hl">I would</span> + infinitive',
+    example:"Example: If someone stole the scarf, I would call the police.",
+    funny:[
+      "If someone stole the scarf, I would hire a detective snowman!",
+      "I would give the snowman my own scarf!",
+      "I would put a GPS tracker on the scarf!"
+    ]
+  },
+  {
+    id:4, img:"sc4",
+    title:"Polar bears at school",
+    text:"You go to school and there are polar bears in your classroom! What would you do?",
+    formula:'<span class="hl">If there were</span> polar bears in my class, <span class="hl">I would</span> + infinitive',
+    example:"Example: If there were polar bears in my class, I would call the zoo.",
+    funny:[
+      "If there were polar bears in my class, I would ask them to be my deskmates!",
+      "I would teach them maths!",
+      "I would hide behind the teacher!"
+    ]
+  },
+  {
+    id:5, img:"sc5",
+    title:"School is cancelled",
+    text:"School is cancelled because there is too much snow! What would you do?",
+    formula:'<span class="hl">If school were</span> cancelled, <span class="hl">I would</span> + infinitive',
+    example:"Example: If school were cancelled, I would stay in bed.",
+    funny:[
+      "If school were cancelled, I would build a snow castle!",
+      "I would sleep till dinner!",
+      "I would invite all my friends for a snowball fight!"
+    ]
+  },
+  {
+    id:6, img:"sc6",
+    title:"You are a snowman",
+    text:"You’ve been turned into a snowman! What would you do?",
+    formula:'<span class="hl">If I were</span> a snowman, <span class="hl">I would</span> + infinitive',
+    example:"Example: If I were a snowman, I would ask for a scarf.",
+    funny:[
+      "If I were a snowman, I would ask for a hot chocolate!",
+      "I would run away from the sun!",
+      "I would become the coolest snowman in the world!"
+    ]
+  }
+];
+
+const VERBS = [
+  "ask","call","run","hide","take a photo","tell someone","stay in bed","go outside",
+  "build","help","look for","bring inside","swim","laugh","shout","find","give","make",
+  "wear","eat","drink","play","watch","invite","escape","climb","jump","talk to",
+  "wait for","wake up","walk away","use","call for help","share","catch","follow",
+  "protect","celebrate","hide under"
+];
+
+const PHRASES = [
+  "I can’t believe it!","What should I do?","It’s too cold to…","Let me help you.",
+  "You must be joking!","What a disaster!","I think it was…","We need to…",
+  "That means we can…","Do you fancy…?","This is crazy!","I’m not sure about that."
+];
+
+/* ---------- State ---------- */
+let currentIndex = 0;
+let timerId = null;
+let timeLeft = 60;
+let muted = false;
+let audioCtx = null;
+
+/* ---------- Snow ---------- */
+(function makeSnow(){
+  const snow = document.getElementById('snow');
+  const chars = ['❄','❅','❆','•'];
+  for(let i=0;i<40;i++){
+    const s = document.createElement('span');
+    s.textContent = chars[Math.floor(Math.random()*chars.length)];
+    s.style.left = Math.random()*100 + 'vw';
+    s.style.fontSize = (10 + Math.random()*18) + 'px';
+    s.style.animationDuration = (6 + Math.random()*10) + 's';
+    s.style.animationDelay = (-Math.random()*10) + 's';
+    s.style.opacity = (0.4 + Math.random()*0.5);
+    snow.appendChild(s);
+  }
+})();
+
+/* ---------- Screens ---------- */
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+
+  const isScenario = (id === 'screen-scenario');
+  const isMenu = (id === 'screen-menu');
+  document.getElementById('floating-title').classList.toggle('show', isMenu || isScenario);
+  document.getElementById('floating-back').classList.toggle('show', isScenario);
+}
+
+/* ---------- Умная загрузка картинок: пробует .jpg/.png/.jpeg/.webp ---------- */
+const EXTS = ['jpg','png','jpeg','webp'];
+function loadSmart(imgEl, base){
+  let i = 0;
+  function tryNext(){
+    if(i >= EXTS.length){
+      imgEl.onerror = null;
+      imgEl.src = "data:image/svg+xml;utf8," + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400">
+           <rect width="100%" height="100%" fill="#b9e4ff"/>
+           <text x="50%" y="50%" font-size="30" text-anchor="middle" fill="#0f3b5c">${base}</text>
+         </svg>`);
+      return;
+    }
+    imgEl.src = base + "." + EXTS[i++];
+  }
+  imgEl.onerror = tryNext;
+  tryNext();
+}
+
+/* ---------- Menu ---------- */
+function buildMenu(){
+  const grid = document.getElementById('menu-grid');
+  grid.innerHTML = '';
+  SCENES.forEach((sc, i)=>{
+    const card = document.createElement('div');
+    card.className = 'scene-card';
+    const img = document.createElement('img');
+    img.alt = sc.title;
+    loadSmart(img, "sc" + (i+1));
+    const num = document.createElement('span');
+    num.className = 'num';
+    num.textContent = i+1;
+    card.appendChild(num);
+    card.appendChild(img);
+    card.addEventListener('click', ()=>{ soundDing(); openScenario(i); });
+    grid.appendChild(card);
+  });
+}
+
+/* ---------- Scenario ---------- */
+function openScenario(i){
+  currentIndex = i;
+  const sc = SCENES[i];
+  const img = document.getElementById('scene-img');
+  loadSmart(img, "sc" + (i+1));
+
+  document.getElementById('situation-title').textContent = sc.title;
+  document.getElementById('situation-text').textContent = sc.text;
+  document.getElementById('wb-formula').innerHTML = sc.formula;
+  document.getElementById('wb-example').textContent = sc.example;
+
+  const fp = document.getElementById('fun-pool');
+  fp.innerHTML = '';
+  sc.funny.forEach(f=>{
+    const el = document.createElement('span');
+    el.className = 'fun';
+    el.textContent = f;
+    fp.appendChild(el);
+  });
+
+  resetTimer();
+  show('screen-scenario');
+  soundWhoosh();
+}
+
+function nextScenario(){
+  currentIndex++;
+  if(currentIndex >= SCENES.length){
+    stopTimer();
+    show('screen-final');
+    soundBell();
+    return;
+  }
+  openScenario(currentIndex);
+}
+
+/* ---------- Timer ---------- */
+const CIRC = 2 * Math.PI * 52;
+function resetTimer(){
+  stopTimer();
+  timeLeft = 60;
+  updateTimerUI();
+  document.getElementById('timer-num').classList.remove('warn');
+  document.getElementById('timer-ring').classList.remove('ringing');
+}
+function updateTimerUI(){
+  document.getElementById('timer-num').textContent = timeLeft;
+  const bar = document.getElementById('timer-bar');
+  bar.style.strokeDashoffset = CIRC * (1 - timeLeft/60);
+  if(timeLeft <= 10 && timeLeft > 0) document.getElementById('timer-num').classList.add('warn');
+  else document.getElementById('timer-num').classList.remove('warn');
+}
+function startTimer(){
+  if(timerId) return;
+  if(timeLeft <= 0) resetTimer();
+  soundDing();
+  document.getElementById('timer-ring').classList.add('ringing');
+  timerId = setInterval(()=>{
+    timeLeft--;
+    updateTimerUI();
+    if(timeLeft <= 0){
+      stopTimer();
+      soundBell();
+      showToast("Time's up! ⏰");
+    }
+  }, 1000);
+}
+function stopTimer(){
+  if(timerId){ clearInterval(timerId); timerId = null; }
+  document.getElementById('timer-ring').classList.remove('ringing');
+}
+
+/* ---------- Toast ---------- */
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 1800);
+}
+
+/* ---------- Sound ---------- */
+function ensureAudio(){
+  if(!audioCtx){
+    try{ audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){}
+  }
+  if(audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+}
+function tone(freq, dur, type='sine', vol=0.15, delay=0){
+  if(muted) return;
+  ensureAudio();
+  if(!audioCtx) return;
+  const t0 = audioCtx.currentTime + delay;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, t0);
+  gain.gain.setValueAtTime(0.0001, t0);
+  gain.gain.exponentialRampToValueAtTime(vol, t0 + 0.01);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  osc.connect(gain).connect(audioCtx.destination);
+  osc.start(t0); osc.stop(t0 + dur + 0.02);
+}
+function playFile(name){
+  if(muted) return;
+  const a = new Audio(name);
+  a.volume = 0.7;
+  a.play().catch(()=>{});
+}
+function soundDing(){
+  playFile("ding.mp3");
+  tone(880, 0.18, 'sine', 0.12, 0);
+  tone(1320, 0.22, 'sine', 0.09, 0.06);
+  tone(1760, 0.28, 'sine', 0.07, 0.12);
+}
+function soundWhoosh(){ playFile("whoosh.mp3"); tone(300, 0.25, 'triangle', 0.06, 0); }
+function soundBell(){
+  playFile("bell.mp3");
+  tone(660, 0.4, 'sine', 0.12, 0);
+  tone(990, 0.5, 'sine', 0.09, 0.12);
+}
+function soundClick(){ playFile("click.mp3"); tone(520, 0.06, 'square', 0.05, 0); }
+
+/* ---------- Mute ---------- */
+function toggleMute(){
+  muted = !muted;
+  document.querySelectorAll('#btn-mute, #btn-mute2').forEach(b=>{
+    b.textContent = muted ? '🔇' : '🔊';
+  });
+}
+
+/* ---------- Build common pools ---------- */
+function buildPools(){
+  const vp = document.getElementById('verb-pool');
+  VERBS.forEach(v=>{
+    const el = document.createElement('span');
+    el.className = 'verb';
+    el.textContent = v;
+    vp.appendChild(el);
+  });
+  const pp = document.getElementById('phrase-pool');
+  PHRASES.forEach(p=>{
+    const el = document.createElement('span');
+    el.className = 'phrase';
+    el.textContent = p;
+    pp.appendChild(el);
+  });
+}
+
+/* ---------- Events ---------- */
+document.getElementById('btn-start').addEventListener('click', ()=>{ ensureAudio(); soundClick(); show('screen-menu'); });
+document.getElementById('btn-next').addEventListener('click', ()=>{ soundClick(); nextScenario(); });
+document.getElementById('btn-timer-start').addEventListener('click', ()=>{ startTimer(); });
+document.getElementById('btn-again').addEventListener('click', ()=>{ soundClick(); currentIndex = 0; stopTimer(); show('screen-start'); });
+document.querySelectorAll('#btn-mute, #btn-mute2').forEach(b=>b.addEventListener('click', toggleMute));
+document.getElementById('timer-ring').addEventListener('click', ()=>{ startTimer(); });
+document.getElementById('floating-back').addEventListener('click', ()=>{ soundClick(); stopTimer(); show('screen-menu'); });
+
+document.addEventListener('keydown', (e)=>{
+  if(e.key === 'm' || e.key === 'M') toggleMute();
+  if(e.key === 'Escape'){ stopTimer(); show('screen-menu'); }
+});
+
+/* ---------- Init ---------- */
+buildMenu();
+buildPools();
+</script>
+</body>
+</html>
